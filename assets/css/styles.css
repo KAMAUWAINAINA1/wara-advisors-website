@@ -90,35 +90,35 @@ p{ max-width:72ch }
    ============================================================= */
 .site-header{
   position:sticky; top:0; z-index:60;
-  background:rgba(251,250,247,.86);
+  background:rgba(33,26,18,.92);
   backdrop-filter:saturate(140%) blur(12px);
-  border-bottom:1px solid transparent;
+  border-bottom:1px solid rgba(255,255,255,.08);
   transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
 }
-.site-header.is-stuck{ border-bottom-color:var(--line); box-shadow:0 6px 24px -18px rgba(33,26,18,.5) }
+.site-header.is-stuck{ border-bottom-color:rgba(255,255,255,.14); box-shadow:0 6px 24px -18px rgba(0,0,0,.6) }
 .header-inner{ display:flex; align-items:center; gap:24px; height:76px }
 .brand{ display:flex; align-items:center; flex:0 0 auto }
-.brand img{ height:42px; width:auto }
+.brand img{ height:54px; width:auto; display:block }
 .nav{ margin-left:auto; display:flex; align-items:center; gap:6px }
 .nav a{
   padding:.5em .8em; border-radius:var(--r-sm); font-size:.95rem; font-weight:500;
-  color:var(--ink); position:relative; transition:color .2s var(--ease);
+  color:#e9dfcc; position:relative; transition:color .2s var(--ease);
 }
 .nav a::after{
   content:""; position:absolute; left:.8em; right:.8em; bottom:.28em; height:2px;
   background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform .28s var(--ease);
 }
-.nav a:hover{ color:var(--gold-ink) }
+.nav a:hover{ color:var(--gold-2) }
 .nav a:hover::after, .nav a.is-active::after{ transform:scaleX(1) }
-.nav a.is-active{ color:var(--gold-ink) }
+.nav a.is-active{ color:var(--gold-2) }
 
 .header-tools{ display:flex; align-items:center; gap:14px; margin-left:8px }
 
 /* language toggle */
-.lang{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:var(--white) }
+.lang{ display:inline-flex; border:1.5px solid rgba(255,255,255,.22); border-radius:999px; overflow:hidden; background:rgba(255,255,255,.06) }
 .lang button{
   border:0; background:transparent; padding:.42em .82em; font-size:.82rem; font-weight:700;
-  letter-spacing:.03em; color:var(--stone); transition:background .2s, color .2s;
+  letter-spacing:.03em; color:#cdbfa8; transition:background .2s, color .2s;
 }
 .lang button.is-active{ background:var(--gold); color:#fff }
 
@@ -126,11 +126,11 @@ p{ max-width:72ch }
 
 /* mobile nav toggle */
 .burger{
-  display:none; width:44px; height:44px; border:1.5px solid var(--line); border-radius:var(--r-sm);
-  background:var(--white); position:relative;
+  display:none; width:44px; height:44px; border:1.5px solid rgba(255,255,255,.22); border-radius:var(--r-sm);
+  background:rgba(255,255,255,.06); position:relative;
 }
 .burger span, .burger span::before, .burger span::after{
-  content:""; position:absolute; left:50%; top:50%; width:20px; height:2px; background:var(--ink);
+  content:""; position:absolute; left:50%; top:50%; width:20px; height:2px; background:#f3ece0;
   transform:translate(-50%,-50%); transition:transform .3s var(--ease), opacity .2s;
 }
 .burger span::before{ transform:translate(-50%,-7px) }
@@ -272,6 +272,8 @@ body.nav-open .burger span::after{ transform:translate(-50%,-50%) rotate(-45deg)
 .member-name{ font-family:var(--f-display); font-size:1.22rem; font-weight:800; letter-spacing:-.01em }
 .member-role{ color:var(--gold-ink); font-weight:600; font-size:.9rem; margin:3px 0 12px }
 .member-bio{ color:var(--stone); font-size:.96rem; line-height:1.58 }
+.member-chips{ margin-top:16px; gap:8px }
+.member-chips .chip{ padding:.4em .85em; font-size:.82rem; background:var(--white) }
 
 /* =============================================================
    WHY WARA
@@ -368,7 +370,8 @@ body.nav-open .burger span::after{ transform:translate(-50%,-50%) rotate(-45deg)
     transform:translateY(-120%); transition:transform .34s var(--ease); box-shadow:0 24px 40px -30px rgba(0,0,0,.5);
   }
   body.nav-open .nav{ transform:translateY(0) }
-  .nav a{ padding:.9em .2em; border-bottom:1px solid var(--line); border-radius:0 }
+  .nav a{ padding:.9em .2em; border-bottom:1px solid var(--line); border-radius:0; color:var(--ink) }
+  .nav a:hover, .nav a.is-active{ color:var(--gold-ink) }
   .nav a::after{ display:none }
   .burger{ display:block; margin-left:auto; order:3 }
   .header-tools{ margin-left:0 }
