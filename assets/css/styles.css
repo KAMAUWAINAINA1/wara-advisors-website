@@ -114,13 +114,37 @@ p{ max-width:72ch }
 
 .header-tools{ display:flex; align-items:center; gap:14px; margin-left:8px }
 
-/* language toggle */
-.lang{ display:inline-flex; border:1.5px solid rgba(255,255,255,.22); border-radius:999px; overflow:hidden; background:rgba(255,255,255,.06) }
-.lang button{
-  border:0; background:transparent; padding:.42em .82em; font-size:.82rem; font-weight:700;
-  letter-spacing:.03em; color:#cdbfa8; transition:background .2s, color .2s;
+/* language toggle (folded into a dropdown) */
+.lang{ position:relative; flex:0 0 auto }
+.lang-toggle{
+  display:inline-flex; align-items:center; gap:.45em;
+  border:1.5px solid rgba(255,255,255,.22); border-radius:999px;
+  background:rgba(255,255,255,.06); color:#e9dfcc;
+  padding:.5em .9em; font:inherit; font-size:.82rem; font-weight:700; letter-spacing:.03em;
+  cursor:pointer; transition:border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
 }
-.lang button.is-active{ background:var(--gold); color:#fff }
+.lang-toggle:hover{ border-color:var(--gold); color:#fff }
+.lang-toggle svg{ width:12px; height:12px; transition:transform .25s var(--ease) }
+.lang.open .lang-toggle{ border-color:var(--gold); color:#fff }
+.lang.open .lang-toggle svg{ transform:rotate(180deg) }
+
+.lang-menu{
+  position:absolute; top:calc(100% + 8px); right:0; z-index:70;
+  min-width:156px; margin:0; padding:6px; list-style:none;
+  background:var(--ink-2); border:1px solid rgba(255,255,255,.14); border-radius:12px;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.7);
+  opacity:0; visibility:hidden; transform:translateY(-6px);
+  transition:opacity .18s var(--ease), transform .18s var(--ease), visibility .18s;
+}
+.lang.open .lang-menu{ opacity:1; visibility:visible; transform:none }
+.lang-menu li{
+  padding:.6em .8em; border-radius:8px; font-size:.9rem; font-weight:600;
+  color:#cdbfa8; cursor:pointer; white-space:nowrap;
+  transition:background .15s var(--ease), color .15s var(--ease);
+}
+.lang-menu li:hover{ background:rgba(255,255,255,.07); color:#fff }
+.lang-menu li[aria-selected="true"]{ color:var(--gold-2) }
+.lang-menu li[aria-selected="true"]::after{ content:"✓"; float:right; margin-left:14px }
 
 .header-cta{ display:inline-flex }
 

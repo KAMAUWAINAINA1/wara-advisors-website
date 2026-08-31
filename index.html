@@ -33,10 +33,18 @@
     </nav>
 
     <div class="header-tools">
-      <div class="lang" role="group" aria-label="Language">
-        <button data-lang="fr" class="is-active" aria-pressed="true">FR</button>
-        <button data-lang="en" aria-pressed="false">EN</button>
-        <button data-lang="zh" aria-pressed="false">中文</button>
+      <div class="lang" id="lang">
+        <button type="button" class="lang-toggle" id="langToggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+          <span id="langCurrent">FR</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Language">
+          <li role="option" data-lang="fr">Français</li>
+          <li role="option" data-lang="en">English</li>
+          <li role="option" data-lang="es">Español</li>
+          <li role="option" data-lang="sw">Kiswahili</li>
+          <li role="option" data-lang="zh">中文</li>
+        </ul>
       </div>
       <a href="#contact" class="btn btn--gold header-cta" data-i18n="nav.cta">Nous contacter</a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
